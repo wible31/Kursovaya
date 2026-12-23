@@ -1,0 +1,16 @@
+/lint/
+/lo/
+/mpl/
+profile/
+__pycache__/
+slprj/
+*.slxc
+*.asv
+*.pyc
+*.zip
+*.log
+!Variant19/**/*.log
+~$*
+.env*
+*.key
+*.pem

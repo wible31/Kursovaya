@@ -1,0 +1,48 @@
+Contact check 2: 3.69482e-11, torque 0
+Contact check 3: 3.63798e-11, torque 0
+Contact check 4: 5.46549e-11, torque 2.55795e-13
+Contact check 5: 4.22631e-11, torque 2.07834e-13
+Contact check 6: 5.83427e-11, torque 2.20268e-13
+Contact check 7: 1.61208e-10, torque 1.74083e-13
+Contact check 8: 7.88347e-11, torque 2.27374e-13
+    9.0000    1.0000    2.0000   -2.0000         0         0    0.4434
+
+PASS: manual mode, speed, steering, stop, exit
+Case 1: position 4.973799e-14 m, speed 4.973799e-14 m/s, heading 0 deg
+Rows 8001, columns 32
+Case 2: position 4.973799e-14 m, speed 6.217249e-15 m/s, heading 0 deg
+Rows 6001, columns 32
+Case 3: position 6.394885e-14 m, speed 1.199041e-14 m/s, heading 0 deg
+Rows 12001, columns 32
+Case 4: position 5.329256e-14 m, speed 6.217249e-15 m/s, heading 4.831691e-13 deg
+Rows 6001, columns 32
+Case 5: position 7.034014e-14 m, speed 6.217249e-15 m/s, heading 5.115908e-13 deg
+Rows 9001, columns 32
+Case 6: position 6.395232e-14 m, speed 8.881784e-15 m/s, heading 6.039613e-14 deg
+Rows 16001, columns 32
+Case 7: position 5.117261e-13 m, speed 1.287859e-14 m/s, heading 1.154632e-13 deg
+Rows 42001, columns 32
+    Point    Time_s     X_m        Y_m  
+    _____    ______    ______    _______
+
+      1       4.644    14.001          0
+      2       8.738     29.15     5.4776
+      3      13.363    43.299     17.288
+      4      17.534     59.02     20.186
+      5      22.042    75.183     12.572
+      6      26.661    89.278    0.68867
+      7      31.095    106.01    -3.1063
+      8      36.073    123.14     3.4852
+
+Final distance: 0.456840 m
+Case 8: position 8.966644e-14 m, speed 8.437695e-15 m/s, heading 7.81597e-14 deg
+Rows 18001, columns 32
+Case 5: position 7.034014e-14 m, speed 6.217249e-15 m/s, heading 5.115908e-13 deg
+Rows 9001, columns 32
+   11.9716   14.1392   13.7433   11.4979
+
+  124.4028    4.2164    0.0000    9.0000
+
+    0.4572
+
+ALL TESTS COMPLETE

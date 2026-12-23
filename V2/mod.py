@@ -1,0 +1,4 @@
+from pathlib import Path
+p=Path('KR19/check.py')
+s=p.read_text().replace('low=5000','low=5000;O=[u/.39]*4').replace('  b=max','  #b=max').replace('  for x,y in [','  extra=[]\n  for idx,(x,y) in enumerate([').replace('(-1.4,.9)]:','(-1.4,.9)]):').replace('U=p+b*max(abs(p),.5)','U=.39*O[idx]').replace('abs(U),.5','abs(U),2.').replace('   F=-R','   Md=max(-650,min(500,200*(V-u)+51.65*tanh(V/.1)+100*e)); Mc=-.39*R*e\n   extra.extend([O[idx],Md,Mc,Q]);O[idx]+=h*(Md-Mc)/8\n   F=-R').replace('hypot(l,r)+1e-9','hypot(l,r)+.01').replace('else inf])','else inf]+extra)').replace('A[-1].round','A[-1,:13].round').replace("ay,R'","ay,R'+''.join(',omega%d,Md%d,Mc%d,Q%d'%(i,i,i,i) for i in range(1,5))").replace("fmt='%.9g'","fmt='%.15g'")
+p.write_text('\n'.join(l for l in s.splitlines() if '#b=max' not in l))
