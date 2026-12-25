@@ -1,0 +1,40 @@
+import matplotlib.pyplot as plt,numpy as np
+from matplotlib.patches import FancyBboxPatch
+from matplotlib.ticker import FuncFormatter
+fig=plt.figure(figsize=(13,6.1),facecolor='white')
+ax=fig.add_axes([0,0,1,1]);ax.set(xlim=(0,1300),ylim=(0,610));ax.axis('off')
+n='#142f49';gray='#53677a';green='#007567';red='#bd430b';blue='#225eb2'
+def text(x,y,m,col=n,size=14,bold=True):
+ ax.text(x,y,m,color=col,ha='center',va='center',fontsize=size,weight='bold' if bold else 'normal',zorder=10)
+def arrow(A,B,col,lw=3):
+ ax.annotate('',B,A,arrowprops=dict(arrowstyle='-|>',mutation_scale=16,color=col,lw=lw,shrinkA=0,shrinkB=0),zorder=6)
+def line(a,b,col):ax.plot(*zip(a,b),'--',color=col,lw=1.3,zorder=4)
+text(323,569,'Колесо № 1 • вид сверху',n,19)
+text(323,526,'Верх рисунка направлен вдоль колеса',gray,13,False)
+ax.add_patch(FancyBboxPatch((267,165),116,275,boxstyle='round,pad=0,rounding_size=32',fc='#ecf1f5',ec='#849bac',lw=1.6))
+for x in [292,313,337,358]:ax.plot([x,x],[184,421],color='#cbd8e1')
+arrow((325,303),(325,479),gray,1.4);text(326,494,'Вперёд',gray,12)
+arrow((325,303),(39,303),gray,1.4);text(62,280,'Влево',gray,12)
+line((325,303),(325,349),blue);line((325,349),(75,349),blue)
+arrow((325,303),(75,349),green,3.8);arrow((325,303),(575,257),red,3.8)
+ax.scatter(325,303,s=85,color=n,zorder=8)
+text(153,410,'Сила дороги',green,15);text(153,380,'4 708 Н',green,15)
+text(508,215,'Скольжение',red,15);text(508,186,'0,913 м/с',red,14)
+text(167,125,'Вдоль колеса',gray,13);text(167,89,'R₁ = +850 Н',green,15)
+text(478,125,'Поперёк колеса',gray,13);text(478,89,'R₂ = +4 631 Н',green,15)
+text(322,36,'Стрелки показывают направления в разных масштабах.',gray,11,False)
+ax.plot([648,648],[32,578],lw=1,color='#c4d2de')
+text(976,569,'Сцепление и скольжение',n,19)
+text(976,526,'Направление скольжения фиксировано',gray,13,False)
+g=fig.add_axes([.58,.22,.38,.54])
+s=np.linspace(0,1,501);u=.9028023754;v=u*(1-np.exp(-s/.1))*(1+np.exp(-s/.2))
+g.plot(s,v,color=green,lw=2.6);g.axhline(u,color=gray,ls='--');g.plot([.195177,.195177],[0,1.06649],':',color=red)
+g.scatter(.195177,1.06649,s=85,color=red,zorder=5);g.text(.29,1.08,'Наш пример   μ ≈ 1,066',color=red,fontsize=12,weight='bold')
+g.text(.51,.81,'μ₀ ≈ 0,903',color=gray,fontsize=12)
+g.set(xlim=(0,1),ylim=(0,1.2),xlabel='Относительное скольжение S',ylabel='Коэффициент μ')
+g.spines[['top','right']].set_visible(False);g.grid(alpha=.2)
+for axis in [g.xaxis,g.yaxis]:
+ axis.set_major_formatter(FuncFormatter(lambda x,pos:('%g'%x).replace('.',',')));axis.label.set_size(13)
+g.tick_params(labelsize=11)
+text(982,36,'При S ≈ 0,195 сила почти максимальна.',green,13)
+fig.savefig('review19/contact19.png',dpi=165);fig.savefig('review19/contactsmall.png',dpi=82)
